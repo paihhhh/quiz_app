@@ -1,10 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app/start_screen.dart';
+import 'package:quiz_app/questions_screen.dart';
 
-class Quiz extends StatelessWidget {
+class Quiz extends StatefulWidget {
   const Quiz({super.key});
 
   @override
+  State<StatefulWidget> createState() {
+    return _QuizState();
+  }
+}
+
+class _QuizState extends State<Quiz> {
+  var activeScreen = 'start-screen';
+
+  void switchScreen() {
+    setState(() {
+      activeScreen = 'questions-screen';
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    Widget currentScreen = StartScreen(switchScreen);
+    if (activeScreen == 'questions-screen') {
+      currentScreen = QuestionsScreen();
+    }
+
     return MaterialApp(
       home: Scaffold(
         body: Container(
@@ -15,42 +37,7 @@ class Quiz extends StatelessWidget {
               end: Alignment.bottomCenter,
             ),
           ),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  'assets/quiz-logo.png',
-                  width: 200,
-                  height: 200,
-                ),
-                const SizedBox(height: 20),
-
-                // Quiz title
-                const Text(
-                  "Flutter Quiz App",
-                  style: TextStyle(color: Colors.white, fontSize: 24),
-                ),
-                const SizedBox(height: 20),
-                OutlinedButton.icon(
-                  onPressed: () {},
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(width: 2, color: Colors.white),
-                  ),
-                  label: const Text(
-                    "Start Quiz",
-                    style: TextStyle(color: Colors.white),
-                  ),
-                  icon: const Icon(
-                    Icons.arrow_right,
-                    color: Colors.white,
-                  ),
-                  iconAlignment: IconAlignment.end,
-                ),
-              ],
-            ),
-          ),
+          child: currentScreen,
         ),
       ),
     );
