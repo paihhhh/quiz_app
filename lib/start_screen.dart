@@ -22,6 +22,8 @@ class StartScreen extends StatelessWidget {
             style: TextStyle(color: Colors.white, fontSize: 24),
           ),
           const SizedBox(height: 20),
+
+          // Button to start the quiz
           OutlinedButton.icon(
             onPressed: () {startQuiz();},
             style: OutlinedButton.styleFrom(
